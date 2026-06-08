@@ -1,0 +1,98 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header bg-primary">
+          <h3 class="text-center p-3">Student Registration Form</h3>
+        </div>
+        <div class="card-body">
+          <form #studentForm="ngForm" (ngSubmit)="onstudentsubmit()">
+            <div class="form-group">
+              <label for="fullname">FullName*</label>
+              <input type="text" ngModel #fullname="ngModel" name="fullname" required class="form-control"
+                pattern="[A-Za-z ]+$" minlength="3" maxlength="40">
+              <strong class="text-danger" *ngIf="fullname.touched && fullname.hasError('required')">
+                FullName Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="fullname.dirty && fullname.hasError('pattern')">
+                Enter A valild Full Name
+              </strong>
+              <strong class="text-danger" *ngIf="fullname.dirty && fullname.hasError('minlength')">
+                MinLength Of FullName Is
+                {{fullname.errors?.['minlength'].requiredLength}} Actual Length Is
+                {{fullname.errors?.['minlength'].actualLength}}
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email*</label>
+              <input type="text" ngModel #email="ngModel" name="email" required class="form-control"
+                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}">
+              <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+                Eamil ID Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="email.dirty && email.hasError('pattern')">
+                Enter A Valid EMail ID
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="mobileno">Mobile No*</label>
+              <input type="text" ngModel pattern="^[0-9]{10}$" #mobileno="ngModel" name="mobileno" required
+                class="form-control">
+              <strong class="text-danger" *ngIf="mobileno.touched && mobileno.hasError('required')">
+                Email ID Is Required Field.
+              </strong>
+              <strong class="text-danger" *ngIf="mobileno.dirty && mobileno.hasError('pattern')">
+                Enter A Valid Email ID
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="gender" class="mr-2">Gender*</label>
+              <br>
+              <input value="male" id="male" type="radio" ngModel #gender="ngModel" name="gender" required>
+              <label for="male" class="mr-2">Male</label>
+              <input value="female" id="female" type="radio" ngModel name="gender" required>
+              <label for="female" class="mr-2">Female</label>
+              <strong class="text-danger" *ngIf="gender.touched && gender.hasError('required')">
+                Gender Is Required Field.
+              </strong>
+            </div>
+            <div class="form-group">
+              <label for="courses">Courses*</label>
+              <select type="text" ngModel #courses="ngModel" name="courses" required class="form-control">
+                <option value="mean">MEAN Stack Developer</option>
+                <option value="mern">MERN Stack Developer</option>
+                <option value="java">JAVA FullStack Developer</option>
+              </select>
+              <strong class="text-danger" *ngIf="courses.touched && courses.hasError('required')">
+                Courses Is Required Field.
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="Address">Address*</label>
+              <textarea type="text" ngModel rows="4" #Address="ngModel" name="Address" required
+                class="form-control"></textarea>
+              <strong class="text-danger" *ngIf="Address.touched && Address.hasError('required')">
+                Address Is Required Field.
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="termscondition">
+                <input type="checkbox" ngModel #termscondition="ngModel" name="termscondition" required>
+                Accept Terms And Condition
+              </label>
+              <strong class="text-danger" *ngIf="termscondition.touched && termscondition.hasError('required')">
+                Terms And Condition Is Required Field.
+              </strong>
+            </div>
+            <button class="btn btn-block btn-primary">Register</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
